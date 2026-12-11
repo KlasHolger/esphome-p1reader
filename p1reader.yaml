@@ -14,7 +14,11 @@ esp32:
   board: nodemcu-32s
   framework:
     type: arduino
-
+    advanced: 
+      flash_chip: generic
+      minimum_chip_revision: 3.1
+      sram1_as_iram: true
+  
 
 external_components:
   - source:
@@ -46,9 +50,9 @@ logger:
   
 # Enable Home Assistant API
 api:
-  encryption:
+#  encryption:
 #    key: !secret encryption_key
-  reboot_timeout: 5min
+# reboot_timeout: 5min
 
 ota:
   password: !secret ota_password
